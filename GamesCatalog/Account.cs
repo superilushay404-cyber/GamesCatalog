@@ -16,6 +16,10 @@
 
         public List<Game> Wishlist = new List<Game>();
 
+        public List<PurchaseInfo> History = new List<PurchaseInfo>();
+
+        public List<Game> DownloadedGames = new List<Game>();
+
         // добавить дату рождения и проверку возраста, чтобы пользователь не мог купить игру с возрастным рейтингом выше его возраста
     }
 }

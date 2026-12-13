@@ -141,13 +141,97 @@ namespace GamesCatalog
                             {
                                 if (findedAccount.Balance >= findedGame.Price)
                                 {
+                                    PurchaseInfo purchaseInfo = new PurchaseInfo(findedGame.Name, findedGame.Price, findedAccount.Balance - findedGame.Price, findedAccount.Balance);
                                     findedAccount.Balance -= findedGame.Price;
+                                    findedAccount.History.Add(purchaseInfo);
                                     findedAccount.OwnedGames.Add(findedGame);
                                     Console.WriteLine("Game purchased successfully");
                                 }
                                 else
                                 {
                                     Console.WriteLine("Not enough balance to purchase the game");
+                                }
+                            }
+                        }
+                    }
+                    else if (userInput == 9)
+                    {
+                        Console.WriteLine("Enter name of account");
+                        string nameOfUser = Console.ReadLine();
+                        Account findedAccount = GetAccountByName(accounts, nameOfUser);
+
+                        if (findedAccount != null)
+                        {
+                           foreach (PurchaseInfo purchase in findedAccount.History)
+                           {
+                                Console.WriteLine($"Game: {purchase.GameName}, Price: {purchase.TotalSpend}, Balance after purchase: {purchase.BalanceAfterPurchase}, Balance before purchase: {purchase.BalanceAfterPurchase}");
+                           }
+                        }
+                    }
+                    else if (userInput == 10)
+                    {
+                        Console.WriteLine("Enter name of account");
+                        string nameOfUser = Console.ReadLine();
+                        Account findedAccount = GetAccountByName(accounts, nameOfUser);
+
+                        if (findedAccount != null)
+                        {
+                            int numberOfGame = 1;
+
+                            foreach (Game game in findedAccount.OwnedGames)
+                            {
+                                Console.WriteLine($"{numberOfGame}) {game.Name}");
+                            }
+                        }
+                    }
+                    else if (userInput == 11)
+                    {
+                        Console.WriteLine("Enter name of account");
+                        string nameOfUser = Console.ReadLine();
+                        Account findedAccount = GetAccountByName(accounts, nameOfUser);
+
+                        if (findedAccount != null)
+                        {
+                            Console.WriteLine("Enter name of game");
+                            string nameOfGame = Console.ReadLine();
+                            Game findedGame = GetGameByName(games, nameOfGame);
+
+                            if (findedGame != null)
+                            {
+                                if (findedAccount.OwnedGames.Contains(findedGame))
+                                {
+                                    findedAccount.DownloadedGames.Add(findedGame);
+                                    Console.WriteLine("Game downloaded successfully");
+                                }
+                                else
+                                {
+                                    Console.WriteLine("You don't own this game");
+                                }
+                            }
+                        }
+                    }
+                    else if (userInput == 12)
+                    {
+                        Console.WriteLine("Enter name of account");
+                        string nameOfUser = Console.ReadLine();
+                        Account findedAccount = GetAccountByName(accounts, nameOfUser);
+
+                        if (findedAccount != null)
+                        {
+                            Console.WriteLine("Enter name of game");
+                            string nameOfGame = Console.ReadLine();
+                            Game findedGame = GetGameByName(games, nameOfGame);
+
+                            if (findedGame != null)
+                            {
+                                if (findedAccount.DownloadedGames.Contains(findedGame))
+                                {
+                                    findedAccount.DownloadedGames.Remove(findedGame);
+                                    Console.WriteLine("Game deleted successfully");
+                                }
+                                else
+                                {
+                                    Console.WriteLine("You haven't download this game");
                                 }
                             }
                         }
@@ -166,6 +250,11 @@ namespace GamesCatalog
             Console.WriteLine("Enter 6 to see current balance of user");
             Console.WriteLine("Enter 7 to add a game to wishlist");
             Console.WriteLine("Enter 8 to buy a game");
+            Console.WriteLine("Enter 9 to see story or purchases of user");
+            Console.WriteLine("Enter 10 to see purchased games of user");
+            Console.WriteLine("Enter 11 to download a game");
+            Console.WriteLine("Enter 12 to delete a game");
+            Console.WriteLine("Enter 13 to see balance of user");
         }
 
         static List<Game> AddGame()
