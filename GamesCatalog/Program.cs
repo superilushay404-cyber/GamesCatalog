@@ -236,9 +236,26 @@ namespace GamesCatalog
                             }
                         }
                     }
+                    else if (  userInput == 13)
+                    {
+                        Console.WriteLine("Enter name of account");
+                        string nameOfUser = Console.ReadLine();
+                        Account findedAccount = GetAccountByName(accounts, nameOfUser);
+
+                        if (findedAccount != null)
+                        {
+                            Console.WriteLine($"Current balance: {findedAccount.Balance}");
+                        }
+                    }
+                    else
+                    {
+                        Console.WriteLine("Invalid input. Please try again.");
+                        
+                    }
                 }
             }
         }
+
 
         static void Printinfo()
         {
